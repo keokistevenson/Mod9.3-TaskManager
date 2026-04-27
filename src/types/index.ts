@@ -1,35 +1,38 @@
 
 // TaskList Component
 export type TaskStatus = 'pending' | 'in-progress' | 'completed';
- 
+export type TaskPriority = 'low' | 'medium' | 'high';
+
 export interface Task {
-  id: string;
-  title: string;
-  description: string;
-  status: TaskStatus;
-  priority: 'low' | 'medium' | 'high';
-  dueDate: string;
+    id: string;
+    title: string;
+    description: string;
+    status: TaskStatus;
+    priority: TaskPriority;
+    dueDate: string;
 }
- 
+
 export interface TaskListProps {
-  tasks: Task[];
-  onStatusChange: (taskId: string, newStatus: TaskStatus) => void;
-  onDelete: (taskId: string) => void;
+    tasks: Task[];
+    onStatusChange: (taskId: string, newStatus: TaskStatus) => void;
+    onDelete: (taskId: string) => void;
 }
 
 
 // TaskItem Component
 export interface TaskItemProps {
-  task: Task;
-  onStatusChange: (taskId: string, newStatus: TaskStatus) => void;
-  onDelete: (taskId: string) => void;
+    task: Task;
+    onStatusChange: (taskId: string, newStatus: TaskStatus) => void;
+    onDelete: (taskId: string) => void;
 }
 
 
 // TaskFilter Component
-export interface TaskFilterProps {
-  onFilterChange: (filters: {
+export interface TaskFilter {
     status?: TaskStatus;
-    priority?: 'low' | 'medium' | 'high';
-  }) => void;
+    priority?: TaskPriority;
+}
+
+export interface TaskFilterProps {
+    onFilterChange: (filters: TaskFilter) => void;
 }
