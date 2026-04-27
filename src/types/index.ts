@@ -28,11 +28,11 @@ export interface TaskItemProps {
 
 
 // TaskFilter Component
-export interface TaskFilter {
+export interface Filter {
     status?: TaskStatus;
     priority?: TaskPriority;
 }
 
-export interface TaskFilterProps {
-    onFilterChange: (filters: TaskFilter) => void;
+export interface FilterProps {
+    onFilterChange: (filters: Filter) => void;
 }

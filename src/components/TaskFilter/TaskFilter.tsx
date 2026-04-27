@@ -1,6 +1,6 @@
-import type { TaskFilterProps, TaskStatus, TaskPriority } from "../../types"
+import type { FilterProps, TaskStatus, TaskPriority } from "../../types"
 
-function TaskFilter({ onFilterChange }: TaskFilterProps) {
+function TaskFilter({ onFilterChange }: FilterProps) {
 
     return <header>
         <label htmlFor="TaskStatusFilter">Status</label>
