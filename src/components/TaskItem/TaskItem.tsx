@@ -2,7 +2,7 @@ import type { TaskItemProps, TaskStatus } from "../../types";
 
 function TaskItem({ task, onStatusChange, onDelete }: TaskItemProps) {
     return (
-        <div >
+        <article >
             <header><h2>{task.title}</h2>
                 <select value={task.status} onChange={(e) => onStatusChange(task.id, e.target.value as TaskStatus)} aria-label="Task status">
                     <option value="pending">Pending</option>
@@ -15,7 +15,7 @@ function TaskItem({ task, onStatusChange, onDelete }: TaskItemProps) {
 
             <p>{task.description}</p>
             <footer><span>Priority: {task.priority}</span><span>Due: {task.dueDate}</span></footer>
-        </div>
+        </article>
 
     );
 
